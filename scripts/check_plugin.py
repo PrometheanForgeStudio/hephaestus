@@ -46,8 +46,9 @@ def main() -> int:
             else:
                 (work / "plugin").mkdir(exist_ok=True)
                 shutil.copy(source, work / "plugin" / part)
-        command = ["uv", "run", "--project", sys.argv[1], "python", "-B", "-c", CHECK, str(work)]
-        return subprocess.run(command, cwd=sys.argv[1]).returncode
+        server = Path(sys.argv[1]).resolve()
+        command = ["uv", "run", "python", "-B", "-c", CHECK, str(work)]
+        return subprocess.run(command, cwd=server).returncode
 
 
 if __name__ == "__main__":
