@@ -1,8 +1,31 @@
 # Hephaestus
 
-AI workflow engine: nodes, runs, model providers, downloads and a flow editor.
+AI workflow engine: nodes, runs, model providers and downloads.
 
-**Status:** empty. Code moves here from [Apollo](https://github.com/PrometheanForgeStudio/apollo) as described in its restructure plan.
+**Status:** the engine and its web API, moved from
+[Apollo](https://github.com/PrometheanForgeStudio/apollo) (its history stays there). The flow
+editor has not moved yet.
+
+## A plugin
+
+This repository is a plugin of an app made from
+[prometheus-shadcn](https://github.com/PrometheanForgeStudio/prometheus-shadcn), loaded as the app
+starts:
+
+| Folder | What it is |
+| --- | --- |
+| `hephaestus/` | the engine; standard library only |
+| `hephaestus_server/` | its web API, which the app configures with `host.configure` |
+
+An app ships it by listing it in `app.json` (`prometheus pin-plugin <address> <tag>` prints the
+entry). While working on it: `prometheus serve --plugin <this folder>`.
+
+## Checks
+
+```bash
+python3 -m unittest discover -s tests -t .       # the engine alone
+python3 scripts/check_plugin.py <app server>     # it loads as a plugin
+```
 
 ## What belongs here
 
