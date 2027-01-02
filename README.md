@@ -14,8 +14,8 @@ starts:
 
 | Folder | What it is |
 | --- | --- |
-| `hephaestus/` | the engine; standard library only |
-| `hephaestus_server/` | its web API, which the app configures with `host.configure` |
+| `server/hephaestus/` | the engine; standard library only |
+| `server/hephaestus_server/` | its web API, which the app configures with `host.configure` |
 
 An app ships it by listing it in `app.json` (`prometheus pin-plugin <address> <tag>` prints the
 entry). While working on it: `prometheus serve --plugin <this folder>`.
@@ -24,7 +24,8 @@ entry). While working on it: `prometheus serve --plugin <this folder>`.
 
 ```bash
 python3 -m unittest discover -s tests -t .       # the engine alone
-python3 scripts/check_plugin.py <app server>     # it loads as a plugin
+# in the template's apps/server: it follows the standard and loads
+uv run prometheus check-plugin <this folder>
 ```
 
 ## What belongs here

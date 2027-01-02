@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(_HERE.parent), str(_HERE)]
+sys.path[:0] = [str(_HERE.parent / "server"), str(_HERE)]
 
 from hephaestus import profile  # noqa: E402
 

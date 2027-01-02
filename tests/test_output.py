@@ -6,7 +6,7 @@ import sys
 import unittest
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parents[1]
+SRC = Path(__file__).resolve().parents[1] / "server"
 
 
 class OutputTest(unittest.TestCase):
