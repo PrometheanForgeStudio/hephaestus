@@ -5,9 +5,9 @@
 Parts of Hephaestus are adapted from image-to-3dlab, commit `019edc4`, under the Apache License,
 Version 2.0 (the same text as this repository's `LICENSE`):
 
-- `hephaestus/lib/addon_manifest.py`: `addons.py` (list-label wording changed).
-- `hephaestus/addons.py`: adapted from `addon_install.py`.
-- `hephaestus/gpu.py`: adapted from `host.py`.
+- `server/hephaestus/lib/addon_manifest.py`: `addons.py` (list-label wording changed).
+- `server/hephaestus/addons.py`: adapted from `addon_install.py`.
+- `server/hephaestus/gpu.py`: adapted from `host.py`.
 
 Its NOTICE file:
 

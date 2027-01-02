@@ -1,7 +1,7 @@
 {
   "name": "hephaestus",
   "title": "Hephaestus",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "The engine for AI workflows: nodes, runs, model providers and downloads.",
   "licence": "Apache-2.0",
   "server": { "package": "hephaestus_server", "imports": ["hephaestus"], "startup": true }
